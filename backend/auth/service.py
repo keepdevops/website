@@ -8,6 +8,7 @@ from core.database import get_supabase_client, Database
 from core.cache import Cache
 from auth.models import UserRegister, UserLogin, TokenResponse
 import logging
+import httpx
 
 logger = logging.getLogger(__name__)
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -51,7 +52,6 @@ class AuthService:
             profile_data = {
                 "id": auth_response.user.id,
                 "email": user_data.email,
-                "full_name": user_data.full_name,
                 "is_admin": False,
                 "created_at": datetime.utcnow().isoformat()
             }
@@ -67,8 +67,7 @@ class AuthService:
                 access_token=access_token,
                 user={
                     "id": auth_response.user.id,
-                    "email": user_data.email,
-                    "full_name": user_data.full_name
+                    "email": user_data.email
                 }
             )
         
@@ -97,8 +96,7 @@ class AuthService:
             if not profile:
                 profile = {
                     "id": auth_response.user.id,
-                    "email": credentials.email,
-                    "full_name": credentials.email.split("@")[0]
+                    "email": credentials.email
                 }
             
             # Check if user has 2FA enabled
@@ -177,5 +175,46 @@ class AuthService:
             access_token=access_token,
             user=profile
         )
+
+    async def request_password_reset(self, email: str) -> None:
+        """Trigger Supabase password recovery email for the given user."""
+        redirect_url = f"{settings.frontend_url}/reset-password"
+        headers = {
+            "apikey": settings.supabase_service_key,
+            "Authorization": f"Bearer {settings.supabase_service_key}",
+            "Content-Type": "application/json"
+        }
+        payload = {
+            "email": email,
+            "redirect_to": redirect_url
+        }
+
+        try:
+            async with httpx.AsyncClient(timeout=10) as client:
+                response = await client.post(
+                    f"{settings.supabase_url}/auth/v1/recover",
+                    headers=headers,
+                    json=payload
+                )
+        except httpx.HTTPError as exc:
+            logger.error(f"Password reset request failed for {email}: {exc}")
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Unable to process password reset request."
+            ) from exc
+
+        if response.status_code not in (200, 202, 204):
+            logger.error(
+                "Password reset request failed for %s: %s %s",
+                email,
+                response.status_code,
+                response.text
+            )
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Unable to process password reset request."
+            )
+
+        logger.info("Password reset email initiated for %s", email)
 
 

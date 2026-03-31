@@ -32,3 +32,6 @@ CREATE POLICY "Admins can view all 2FA logs" ON two_factor_logs
 
 
 
+
+
+

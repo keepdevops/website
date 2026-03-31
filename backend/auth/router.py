@@ -92,9 +92,18 @@ async def update_profile(
 @router.post("/password-reset")
 async def request_password_reset(
     reset_data: PasswordReset,
-    auth_service: AuthService = Depends(get_auth_service)
+    auth_service: AuthService = Depends(get_auth_service),
+    event_bus: EventBus = Depends(get_event_bus)
 ):
-    return {"message": "Password reset email sent"}
+    await auth_service.request_password_reset(reset_data.email)
+    
+    await event_bus.publish("user.password_reset_requested", {
+        "email": reset_data.email
+    })
+    
+    return {
+        "message": "If the email exists in our system, a password reset link has been sent."
+    }
 
 @router.get("/verify-token")
 async def verify_token(current_user: dict = Depends(get_current_user)):

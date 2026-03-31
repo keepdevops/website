@@ -5,7 +5,7 @@ from datetime import datetime
 class UserRegister(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=100)
-    full_name: str = Field(min_length=1, max_length=100)
+    full_name: Optional[str] = None
 
 class UserLogin(BaseModel):
     email: EmailStr
@@ -19,7 +19,7 @@ class TokenResponse(BaseModel):
 class UserProfile(BaseModel):
     id: str
     email: str
-    full_name: str
+    full_name: Optional[str] = None
     is_admin: bool = False
     created_at: datetime
     subscription_status: Optional[str] = None

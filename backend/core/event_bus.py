@@ -27,13 +27,20 @@ class EventBus:
         self._initialized = True
     
     async def connect(self):
+        """Connect to Redis if available, otherwise work in local-only mode"""
         if self._redis_client is None:
-            self._redis_client = await redis.from_url(
-                settings.redis_url,
-                encoding="utf-8",
-                decode_responses=True
-            )
-            self._pubsub = self._redis_client.pubsub()
+            try:
+                self._redis_client = await redis.from_url(
+                    settings.redis_url,
+                    encoding="utf-8",
+                    decode_responses=True
+                )
+                self._pubsub = self._redis_client.pubsub()
+                logger.info("EventBus connected to Redis")
+            except Exception as e:
+                logger.warning(f"EventBus: Redis unavailable, using local-only mode: {e}")
+                self._redis_client = None
+                self._pubsub = None
     
     async def disconnect(self):
         if self._pubsub:
@@ -51,10 +58,16 @@ class EventBus:
         if self._redis_client is None:
             await self.connect()
         
-        payload = json.dumps({"event": event_name, "data": data})
-        await self._redis_client.publish(event_name, payload)
-        logger.info(f"Published event: {event_name}")
+        # Publish to Redis if available
+        if self._redis_client:
+            try:
+                payload = json.dumps({"event": event_name, "data": data})
+                await self._redis_client.publish(event_name, payload)
+                logger.info(f"Published event to Redis: {event_name}")
+            except Exception as e:
+                logger.warning(f"Failed to publish to Redis: {e}, triggering local only")
         
+        # Always trigger local listeners
         await self._trigger_local_listeners(event_name, data)
     
     async def _trigger_local_listeners(self, event_name: str, data: Any):
@@ -78,9 +91,16 @@ class EventBus:
         if not channel_names:
             return
         
-        await self._pubsub.subscribe(*channel_names)
-        
-        asyncio.create_task(self._listen_loop())
+        # Only subscribe to Redis if available
+        if self._pubsub:
+            try:
+                await self._pubsub.subscribe(*channel_names)
+                asyncio.create_task(self._listen_loop())
+                logger.info("EventBus listening on Redis channels")
+            except Exception as e:
+                logger.warning(f"Failed to subscribe to Redis channels: {e}")
+        else:
+            logger.info("EventBus running in local-only mode (no Redis)")
     
     async def _listen_loop(self):
         async for message in self._pubsub.listen():
@@ -96,6 +116,8 @@ class EventBus:
 @lru_cache
 def get_event_bus() -> EventBus:
     return EventBus()
+
+
 
 
 

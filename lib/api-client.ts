@@ -34,9 +34,14 @@ export async function loginUser(email: string, password: string) {
   return data
 }
 
-export async function registerUser(email: string, password: string, full_name: string) {
-  const { data } = await api.post('/api/auth/register', { email, password, full_name })
+export async function registerUser(email: string, password: string) {
+  const { data } = await api.post('/api/auth/register', { email, password })
   localStorage.setItem('access_token', data.access_token)
+  return data
+}
+
+export async function requestPasswordReset(email: string) {
+  const { data } = await api.post('/api/auth/password-reset', { email })
   return data
 }
 

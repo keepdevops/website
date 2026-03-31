@@ -8,7 +8,6 @@ export default function RegisterForm() {
   const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [fullName, setFullName] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -30,7 +29,7 @@ export default function RegisterForm() {
     setLoading(true)
 
     try {
-      await registerUser(email, password, fullName)
+      await registerUser(email, password)
       router.push('/dashboard')
     } catch (err: any) {
       setError(err.response?.data?.detail || 'Registration failed')
@@ -41,20 +40,6 @@ export default function RegisterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 w-full max-w-md">
-      <div>
-        <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-          Full Name
-        </label>
-        <input
-          id="fullName"
-          type="text"
-          value={fullName}
-          onChange={(e) => setFullName(e.target.value)}
-          required
-          className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white"
-        />
-      </div>
-
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
           Email
@@ -112,6 +97,8 @@ export default function RegisterForm() {
     </form>
   )
 }
+
+
 
 
 
