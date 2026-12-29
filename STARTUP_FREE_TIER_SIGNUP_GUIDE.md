@@ -179,9 +179,9 @@ Secret key      → STRIPE_SECRET_KEY (starts with sk_test_)
 
 **✅ Done!** Save these:
 ```
-STRIPE_SECRET_KEY=sk_test_51xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-STRIPE_PUBLISHABLE_KEY=pk_test_51xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+STRIPE_SECRET_KEY=sk_test_your_key
+STRIPE_PUBLISHABLE_KEY=pk_test_your_key
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
 ```
 
 ### Testing Stripe Locally (Optional)
@@ -265,7 +265,7 @@ OneSignal.init({
 **✅ Done!** Save these:
 ```
 ONESIGNAL_APP_ID=12345678-1234-1234-1234-123456789012
-ONESIGNAL_API_KEY=***REMOVED***
+ONESIGNAL_API_KEY=your_onesignal_api_key
 ```
 
 ### Testing OneSignal
@@ -332,15 +332,15 @@ RESEND_API_KEY=***REMOVED***
 # ============================================
 # 3️⃣ STRIPE - Replace with your keys
 # ============================================
-STRIPE_SECRET_KEY=sk_test_51xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-STRIPE_PUBLISHABLE_KEY=pk_test_51xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-STRIPE_WEBHOOK_SECRET=whsec_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+STRIPE_SECRET_KEY=sk_test_your_key
+STRIPE_PUBLISHABLE_KEY=pk_test_your_key
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
 
 # ============================================
 # 4️⃣ ONESIGNAL - Replace with your keys
 # ============================================
 ONESIGNAL_APP_ID=12345678-1234-1234-1234-123456789012
-ONESIGNAL_API_KEY=***REMOVED***
+ONESIGNAL_API_KEY=your_onesignal_api_key
 
 # ============================================
 # Optional: Add your other settings
