@@ -20,7 +20,7 @@ Modular FastAPI backend with plugin architecture. All files are constrained to â
 
 2. **Create your `.env`**
    ```bash
-   cp env.example .env
+   cp .env.example .env
    ```
    Populate Supabase, Stripe, and provider keys. For local development we recommend:
    - `CACHE_PROVIDER=redis`

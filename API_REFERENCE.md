@@ -66,7 +66,7 @@ Content-Type: application/json
 
 Response:
 {
-  "access_token": "***REMOVED***",
+  "access_token": "your_jwt_token_here",
   "token_type": "bearer",
   "user": {
     "id": "uuid",
@@ -89,7 +89,7 @@ Content-Type: application/json
 
 Response:
 {
-  "access_token": "***REMOVED***",
+  "access_token": "your_jwt_token_here",
   "token_type": "bearer"
 }
 ```
@@ -98,7 +98,7 @@ Response:
 
 ```bash
 # Add to all authenticated requests
-Authorization: Bearer ***REMOVED***
+Authorization: Bearer your_jwt_token_here
 ```
 
 ---
@@ -448,7 +448,7 @@ curl -X POST http://localhost:8000/auth/login \
   }'
 
 # Save the token from response
-export TOKEN="***REMOVED***"
+export TOKEN="your_jwt_token_here"
 ```
 
 **2. Test Authenticated Endpoints:**
@@ -576,8 +576,8 @@ FRONTEND_URL=http://localhost:3000
 
 # Database (Supabase)
 SUPABASE_URL=https://xxx.supabase.co
-SUPABASE_ANON_KEY=eyJ...
-SUPABASE_SERVICE_KEY=eyJ...
+SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_KEY=your_supabase_service_role_key
 
 # Plugin Selection
 PAYMENT_PROVIDER=stripe

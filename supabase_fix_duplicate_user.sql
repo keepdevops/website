@@ -3,11 +3,11 @@
 
 -- Option 1: Delete specific user (replace with your user ID)
 DELETE FROM public.profiles 
-WHERE id = '***REMOVED***';
+WHERE id = '00000000-0000-0000-0000-000000000000';
 
 -- Then go to Authentication → Users in Supabase Dashboard and delete the user
 -- OR if you have direct database access:
--- DELETE FROM auth.users WHERE id = '***REMOVED***';
+-- DELETE FROM auth.users WHERE id = '00000000-0000-0000-0000-000000000000';
 
 -- Option 2: Fix the auto-create trigger for future registrations
 CREATE OR REPLACE FUNCTION public.handle_new_user()

@@ -25,11 +25,18 @@ yarn-error.log*
 
 # Environment Variables - NEVER COMMIT THESE
 .env
+.env.*
+!.env.example
+!**/.env.example
 .env*.local
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+# Tracked example templates (no secrets)
+!env.example
+!**/env.example
+!env.local.example
 
 # Vercel
 .vercel
@@ -220,3 +227,7 @@ build/
 
 # Docker
 docker-compose.override.yml
+
+# Explicit secret dumps
+secrets.txt
+**/secrets.txt

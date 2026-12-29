@@ -178,7 +178,7 @@ class Settings(BaseSettings):
     redis_url: str = "redis://localhost:6379"
     
     # JWT
-    jwt_secret_key: str = "***REMOVED***"
+    jwt_secret_key: str = ""  # set via JWT_SECRET_KEY env var
     jwt_algorithm: str = "HS256"
     jwt_expiration_minutes: int = 60
     

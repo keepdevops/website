@@ -345,8 +345,8 @@ class TestSupabaseStorageProvider:
 ```bash
 # Core Supabase
 SUPABASE_URL=https://xxxxx.supabase.co
-SUPABASE_ANON_KEY=***REMOVED***
-SUPABASE_SERVICE_KEY=***REMOVED***
+SUPABASE_ANON_KEY=your_supabase_jwt_key_here
+SUPABASE_SERVICE_KEY=your_supabase_jwt_key_here
 
 # Storage (Optional - defaults provided)
 SUPABASE_STORAGE_BUCKET=uploads  # Default bucket name
@@ -356,7 +356,7 @@ SUPABASE_STORAGE_BUCKET=uploads  # Default bucket name
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=https://xxxxx.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=***REMOVED***
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_jwt_key_here
 ```
 
 ---
@@ -435,8 +435,8 @@ storage_provider = "supabase"
 ```bash
 STORAGE_PROVIDER=supabase
 SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=eyJ...
-SUPABASE_SERVICE_KEY=eyJ...
+SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_KEY=your_supabase_service_role_key
 SUPABASE_STORAGE_BUCKET=uploads
 ```
 

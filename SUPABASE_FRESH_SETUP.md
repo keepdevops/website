@@ -50,11 +50,11 @@ If you already have a project (`raipzmzbuiknaxgsxpwc`):
 │  API Keys                                           │
 │                                                      │
 │  anon public                                        │
-│  ***REMOVED***           │
+│  your_supabase_jwt_key_here           │
 │  [Show]  [Copy]                                     │
 │                                                      │
 │  service_role secret ⚠️                              │
-│  ***REMOVED***           │
+│  your_supabase_jwt_key_here           │
 │  [Show]  [Copy]  ← CLICK THIS!                     │
 └──────────────────────────────────────────────────────┘
 ```
@@ -99,8 +99,8 @@ ENVIRONMENT=development
 
 # Supabase - REPLACE WITH YOUR ACTUAL VALUES!
 SUPABASE_URL=https://YOUR-PROJECT.supabase.co
-SUPABASE_ANON_KEY=***REMOVED***
-SUPABASE_SERVICE_KEY=***REMOVED***
+SUPABASE_ANON_KEY=your_supabase_jwt_key_here
+SUPABASE_SERVICE_KEY=your_supabase_jwt_key_here
 SUPABASE_STORAGE_BUCKET=uploads
 
 # Providers (using free tiers)
@@ -283,8 +283,8 @@ open http://localhost:3000/pricing
 1. Go to http://localhost:3000/register
 2. Enter:
    - **Name:** Test User
-   - **Email:** ***REMOVED*** (use real email format!)
-   - **Password:** ***REMOVED***
+   - **Email:** user@example.com
+   - **Password:** (use a strong password of your own)
 3. Click "Create account"
 4. Should redirect to dashboard ✅
 

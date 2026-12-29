@@ -260,7 +260,7 @@ DEMO_CAMPAIGNS = [
 
 DEMO_USERS = [
     {
-        "email": "***REMOVED***",
+        "email": "admin@example.com",
         "full_name": "Redline Admin",
         "is_admin": True,
         "stripe_customer_id": "cus_redline_admin",

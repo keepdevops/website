@@ -538,8 +538,8 @@ async def create_checkout(
 # Supabase (free)
 STORAGE_PROVIDER=supabase
 SUPABASE_URL=https://xxx.supabase.co
-SUPABASE_ANON_KEY=eyJ...
-SUPABASE_SERVICE_KEY=eyJ...
+SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_KEY=your_supabase_service_role_key
 
 # Payment Provider (free account, pay per transaction)
 PAYMENT_PROVIDER=stripe

@@ -35,8 +35,8 @@ Full-stack modular SaaS platform with Next.js frontend and FastAPI backend. Ever
 ```bash
 cd backend
 pip install -r requirements.txt
-cp env.example .env
-# Edit .env with your credentials
+cp .env.example .env
+# Edit .env with your credentials (never commit .env)
 uvicorn main:app --reload
 ```
 
@@ -45,7 +45,7 @@ uvicorn main:app --reload
 ```bash
 npm install
 cp env.local.example .env.local
-# Edit .env.local with your credentials
+# Edit .env.local with your credentials (never commit .env.local)
 npm run dev
 ```
 
@@ -120,7 +120,34 @@ Each backend module:
 
 ## Environment Variables
 
-See `backend/env.example` and `env.local.example` for required variables.
+Copy the example files and set real values locally or in your host (Render/Vercel). **Never commit `.env` / `.env.*` files** (only `.env.example` templates are tracked).
+
+### Backend (`backend/.env.example` → `backend/.env`)
+
+Required:
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_KEY`
+- `STRIPE_SECRET_KEY`
+- `STRIPE_PUBLISHABLE_KEY`
+- `STRIPE_WEBHOOK_SECRET`
+- `JWT_SECRET_KEY`
+
+Commonly used:
+- `REDIS_URL` (when `CACHE_PROVIDER` / `RATE_LIMIT_PROVIDER` is `redis`)
+- `RESEND_API_KEY` (when `EMAIL_PROVIDER=resend`)
+- `ONESIGNAL_APP_ID` / `ONESIGNAL_API_KEY` (push)
+- `API_URL`, `FRONTEND_URL`, `CORS_ORIGINS`
+- Provider selectors: `CACHE_PROVIDER`, `STORAGE_PROVIDER`, `EMAIL_PROVIDER`, `SMS_PROVIDER`, `PAYMENT_PROVIDER`, etc.
+
+See `backend/.env.example` (and `backend/env.example`) for the full list.
+
+### Frontend (`env.local.example` → `.env.local`)
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_API_URL`
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
 
 ## Security
 

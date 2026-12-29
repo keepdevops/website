@@ -61,8 +61,8 @@ service_role secret  → SUPABASE_SERVICE_KEY
 **✅ Done!** Save these values:
 ```
 SUPABASE_URL=https://xxxxxxxxxxxxx.supabase.co
-SUPABASE_ANON_KEY=***REMOVED***
-SUPABASE_SERVICE_KEY=***REMOVED***
+SUPABASE_ANON_KEY=your_supabase_jwt_key_here
+SUPABASE_SERVICE_KEY=your_supabase_jwt_key_here
 SUPABASE_STORAGE_BUCKET=uploads
 ```
 
@@ -320,8 +320,8 @@ RATE_LIMIT_PROVIDER=memory
 # 1️⃣ SUPABASE - Replace with your values
 # ============================================
 SUPABASE_URL=https://xxxxxxxxxxxxx.supabase.co
-SUPABASE_ANON_KEY=***REMOVED***
-SUPABASE_SERVICE_KEY=***REMOVED***
+SUPABASE_ANON_KEY=your_supabase_jwt_key_here
+SUPABASE_SERVICE_KEY=your_supabase_jwt_key_here
 SUPABASE_STORAGE_BUCKET=uploads
 
 # ============================================
