@@ -99,8 +99,11 @@ print_db_instructions() {
   echo "  3. Paste the keys into:"
   echo "       backend/.env        (SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_KEY)"
   echo "       .env.local          (NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY)"
-  echo "  4. In Supabase → SQL Editor, run:"
-  echo "       backend/supabase_schema.sql"
+  echo "  4. In Supabase → SQL Editor, run (in this order):"
+  echo "       backend/subscriptions/schema.sql"
+  echo "       backend/two_factor/schema.sql"
+  echo "     Skip backend/supabase_schema.sql if you use the files above —"
+  echo "     it overlaps core tables and conflicts with two_factor/schema.sql."
   echo -e "${CYAN}────────────────────────────────────────────────${NC}"
   echo ""
 }

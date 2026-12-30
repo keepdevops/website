@@ -45,26 +45,59 @@ def test_root_endpoint():
     assert response.status_code == 200
     assert "message" in response.json()
 
+@pytest.mark.asyncio
 @patch('auth.service.get_supabase_client')
-@patch('core.database.Database')
-async def test_register_user(mock_db_class, mock_supabase_func):
+async def test_register_user_stores_full_name(mock_supabase_func):
+    from auth.service import AuthService
+    from auth.models import UserRegister
+
     mock_supabase = Mock()
     mock_supabase.auth.sign_up.return_value = Mock(
         user=Mock(id="user-123", email="new@test.com")
     )
     mock_supabase_func.return_value = mock_supabase
-    
+
     mock_db = Mock()
     mock_db.create = AsyncMock()
-    mock_db_class.return_value = mock_db
-    
-    response = client.post("/api/auth/register", json={
-        "email": "new@test.com",
-        "password": "password123",
-        "full_name": "New User"
-    })
-    
-    assert response.status_code in [200, 201, 429]
+    mock_cache = Mock()
+    service = AuthService(mock_db, mock_cache)
+
+    result = await service.register_user(UserRegister(
+        email="new@test.com",
+        password="password123",
+        full_name="New User"
+    ))
+
+    mock_db.create.assert_awaited_once()
+    table, data = mock_db.create.await_args.args
+    assert table == "profiles"
+    assert data["full_name"] == "New User"
+    assert data["email"] == "new@test.com"
+    assert result.user["full_name"] == "New User"
+
+@pytest.mark.asyncio
+@patch('auth.service.get_supabase_client')
+async def test_register_user_defaults_full_name_from_email(mock_supabase_func):
+    from auth.service import AuthService
+    from auth.models import UserRegister
+
+    mock_supabase = Mock()
+    mock_supabase.auth.sign_up.return_value = Mock(
+        user=Mock(id="user-456", email="jane.doe@example.com")
+    )
+    mock_supabase_func.return_value = mock_supabase
+
+    mock_db = Mock()
+    mock_db.create = AsyncMock()
+    service = AuthService(mock_db, Mock())
+
+    await service.register_user(UserRegister(
+        email="jane.doe@example.com",
+        password="password123"
+    ))
+
+    _, data = mock_db.create.await_args.args
+    assert data["full_name"] == "jane.doe"
 
 def test_register_invalid_email():
     response = client.post("/api/auth/register", json={
