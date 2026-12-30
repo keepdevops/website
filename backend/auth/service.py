@@ -49,9 +49,11 @@ class AuthService:
                     detail="Registration failed"
                 )
             
+            full_name = (user_data.full_name or "").strip() or user_data.email.split("@", 1)[0]
             profile_data = {
                 "id": auth_response.user.id,
                 "email": user_data.email,
+                "full_name": full_name,
                 "is_admin": False,
                 "created_at": datetime.utcnow().isoformat()
             }
@@ -67,7 +69,8 @@ class AuthService:
                 access_token=access_token,
                 user={
                     "id": auth_response.user.id,
-                    "email": user_data.email
+                    "email": user_data.email,
+                    "full_name": full_name
                 }
             )
         

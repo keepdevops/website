@@ -152,7 +152,7 @@ All files constrained to **≤200 LOC** with **meaningful naming** and **minimal
 ## Next Steps
 
 1. Install dependencies: `pip install -r backend/requirements.txt` + `npm install`
-2. Setup Supabase project and run `backend/subscriptions/schema.sql`, `backend/two_factor/schema.sql`, and `backend/supabase_schema.sql` (see README Database Setup)
+2. Setup Supabase project and run `backend/subscriptions/schema.sql` then `backend/two_factor/schema.sql` (see README Database Setup; skip `supabase_schema.sql` with those)
 3. Configure environment variables
 4. Run locally to test
 5. Deploy to Render (backend) + Vercel (frontend)

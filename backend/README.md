@@ -36,21 +36,22 @@ Modular FastAPI backend with plugin architecture. All files are constrained to �
    This helper ensures a Redis 7 container is running on port 6379. Use `status`, `stop`, or `logs` as needed.
 
 4. **Apply Supabase migrations**
-   Load the schema files into your project database (SQL editor, Supabase CLI, or `psql`):
+   Load these schema files **in order** (SQL editor, Supabase CLI, or `psql`):
    - `backend/subscriptions/schema.sql` — includes campaigns, download_logs, usage_events
    - `backend/two_factor/schema.sql` — profile 2FA columns + `two_factor_logs` used by `two_factor/service.py`
-   - `backend/supabase_schema.sql` — overlapping core tables; also defines `two_factor_secrets` (unused by current Python)
    - Optional patches such as `supabase_fix_duplicate_user.sql`
+
+   Do **not** also apply `backend/supabase_schema.sql` on the same database — it overlaps
+   core tables and conflicts with `two_factor/schema.sql`.
 
    Example with `psql`:
    ```bash
    export SUPABASE_CONN="postgresql://postgres:<password>@<host>:5432/postgres"
    cat backend/subscriptions/schema.sql | psql "$SUPABASE_CONN"
    cat backend/two_factor/schema.sql      | psql "$SUPABASE_CONN"
-   cat backend/supabase_schema.sql     | psql "$SUPABASE_CONN"
    ```
 
-   (`../install.sh` currently prints only `backend/supabase_schema.sql`; still apply the files above for campaigns/downloads and the shipped 2FA service.)
+   (`../install.sh` prints the same two-file instructions.)
 
 5. **Seed demo data**
    ```bash

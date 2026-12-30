@@ -33,17 +33,16 @@ Backend will run on http://localhost:8000
 # Go to supabase.com and create free project
 # Copy URL and keys to backend/.env
 
-# In Supabase SQL Editor, paste and run:
+# In Supabase SQL Editor, paste and run in this order:
 backend/subscriptions/schema.sql
 #   → profiles, subscriptions, products, campaigns, webhook_events,
 #     download_logs, usage_events (+ RLS)
 backend/two_factor/schema.sql
 #   → profile 2FA columns + two_factor_logs (used by two_factor/service.py)
-backend/supabase_schema.sql
-#   → overlapping core tables + two_factor_secrets / two_factor_logs
-#     (two_factor_secrets is not used by the current Python 2FA service)
 
-# Note: install.sh currently prints only supabase_schema.sql.
+# Do not also apply backend/supabase_schema.sql on the same database —
+# it overlaps core tables and conflicts with two_factor/schema.sql.
+# (install.sh prints the same two-file instructions.)
 ```
 
 ## 3. Frontend Setup (3 minutes)
@@ -127,7 +126,7 @@ stripe listen --forward-to localhost:8000/api/webhooks/stripe
 - Verify .env.local exists
 
 **Database errors:**
-- Run `backend/subscriptions/schema.sql`, `backend/two_factor/schema.sql`, and `backend/supabase_schema.sql` as needed
+- Run `backend/subscriptions/schema.sql` then `backend/two_factor/schema.sql` (skip `supabase_schema.sql` with those)
 - Check Supabase credentials
 - Verify RLS policies enabled
 

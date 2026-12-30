@@ -52,13 +52,12 @@ npm run dev
 ### Database Setup
 
 1. Create Supabase project
-2. In the Supabase SQL editor, run these schema files:
+2. In the Supabase SQL editor, run these schema files **in order**:
    - `backend/subscriptions/schema.sql` — profiles, subscriptions, products, **campaigns**, webhook_events, **download_logs**, **usage_events**
    - `backend/two_factor/schema.sql` — profile 2FA columns + `two_factor_logs` used by `backend/two_factor/service.py`
-   - `backend/supabase_schema.sql` — overlapping core tables plus `two_factor_secrets` / `two_factor_logs` (alternate 2FA shape; `two_factor_secrets` is not referenced by the current Python service)
 3. Copy Supabase URL and keys to environment files
 
-`install.sh` currently prints only `backend/supabase_schema.sql`. For campaigns/downloads and the shipped 2FA service, also run `subscriptions/schema.sql` and `two_factor/schema.sql`.
+Do **not** also apply `backend/supabase_schema.sql` on the same database after the files above — it overlaps core tables and conflicts with `two_factor/schema.sql` (different `two_factor_logs` columns; `two_factor_secrets` is unused by current Python). `install.sh` prints the same two-file instructions.
 
 ### Stripe Setup
 

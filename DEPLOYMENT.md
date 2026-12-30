@@ -13,10 +13,10 @@
 
 1. Create new project at supabase.com
 2. Go to SQL Editor
-3. Paste and run these schema files:
+3. Paste and run these schema files **in order**:
    - `backend/subscriptions/schema.sql` (includes campaigns, download_logs, usage_events)
    - `backend/two_factor/schema.sql` (profile 2FA columns + `two_factor_logs` used by the 2FA service)
-   - `backend/supabase_schema.sql` (overlapping core tables; also defines `two_factor_secrets`, unused by current Python)
+   - Do not also apply `backend/supabase_schema.sql` on the same database (overlaps/conflicts)
 4. Go to Settings > API
 5. Copy Project URL and anon/service keys
 6. Enable Email Auth in Authentication settings

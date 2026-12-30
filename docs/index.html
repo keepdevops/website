@@ -170,11 +170,9 @@
               Copy <code>backend/.env.example</code> → <code>backend/.env</code> and
               <code>env.local.example</code> → <code>.env.local</code>. In Supabase SQL editor run
               <code>backend/subscriptions/schema.sql</code>
-              (includes campaigns, download_logs, usage_events),
-              <code>backend/two_factor/schema.sql</code>
-              (profile 2FA columns + <code>two_factor_logs</code> used by the 2FA service),
-              and <code>backend/supabase_schema.sql</code>
-              (overlapping core tables; also defines <code>two_factor_secrets</code>, which the current Python service does not use).
+              then <code>backend/two_factor/schema.sql</code>.
+              Do not also apply <code>backend/supabase_schema.sql</code> on the same database
+              (it overlaps core tables and conflicts with <code>two_factor/schema.sql</code>).
             </p>
           </li>
           <li>
@@ -234,10 +232,10 @@ cp env.local.example .env.local
 <span class="cmt"># Edit .env.local with NEXT_PUBLIC_* values</span>
 npm run dev
 <span class="cmt"># UI: http://localhost:3000</span></code></pre>
-          <pre class="command"><code><span class="cmt"># Database — Supabase SQL editor</span>
+          <pre class="command"><code><span class="cmt"># Database — Supabase SQL editor (same order as install.sh)</span>
 <span class="cmt"># backend/subscriptions/schema.sql  (campaigns, download_logs, usage_events, …)</span>
 <span class="cmt"># backend/two_factor/schema.sql       (profile 2FA columns + two_factor_logs)</span>
-<span class="cmt"># backend/supabase_schema.sql       (what install.sh prints; overlaps core tables)</span>
+<span class="cmt"># Skip backend/supabase_schema.sql when using the files above</span>
 
 <span class="cmt"># Backend tests</span>
 cd backend
