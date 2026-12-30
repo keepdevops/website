@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>website — SaaS subscription platform</title>
+  <meta name="description" content="Modular SaaS subscription platform with a Next.js frontend and FastAPI backend: Supabase auth, Stripe subscriptions, admin, email campaigns, and software downloads. By Bret Kuhne, Coficube LLC." />
+  <meta name="author" content="Bret Kuhne, Coficube LLC" />
+  <link rel="canonical" href="https://keepdevops.github.io/website/" />
+  <meta property="og:title" content="website — SaaS subscription platform" />
+  <meta property="og:description" content="Next.js + FastAPI SaaS stack with Supabase auth, Stripe subscriptions, admin, campaigns, and Docker download tokens. Open source MIT." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://keepdevops.github.io/website/" />
+  <meta property="og:image" content="https://keepdevops.github.io/website/assets/mark.svg" />
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="website home">
+        <img src="assets/mark.svg" width="34" height="34" alt="" />
+        website
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how">Architecture</a>
+        <a href="#start">Quick start</a>
+        <a href="https://github.com/keepdevops/website">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-plane" aria-hidden="true">
+        <img src="assets/mark.svg" width="512" height="512" alt="" />
+      </div>
+      <div class="wrap">
+        <div class="hero-inner">
+          <div class="brand-lockup">
+            <img src="assets/mark.svg" width="64" height="64" alt="" />
+            <span>website</span>
+          </div>
+          <h1 id="hero-title">A modular SaaS subscription platform.</h1>
+          <p class="lede">
+            Next.js frontend and FastAPI backend with Supabase auth, Stripe subscriptions, admin customer tools, email campaigns, and secure software download tokens—organized as auto-discovered plugins.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#start">Quick start</a>
+            <a class="btn btn-ghost" href="https://github.com/keepdevops/website">View on GitHub</a>
+          </div>
+          <p class="owner-line">By <strong>Bret Kuhne</strong>, Coficube LLC · MIT</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="kicker">Key features</p>
+        <h2 id="features-title">Claims that match this repository.</h2>
+        <p class="section-lead">
+          Everything below maps to code on <code>main</code>—backend plugins under <code>backend/</code>, frontend routes under <code>app/</code>, and shared clients in <code>lib/</code>. No invented metrics or testimonials.
+        </p>
+        <ul class="feature-list">
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Supabase authentication</h3>
+              <p>
+                Backend <code>auth</code> plugin plus <code>lib/supabase-client.ts</code> for session helpers.
+                Frontend routes cover login, register, forgot-password, and reset-password under <code>app/(auth)/</code>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Stripe subscriptions</h3>
+              <p>
+                <code>subscriptions</code> creates checkout and billing-portal sessions through a pluggable payment provider.
+                <code>webhooks</code> validates Stripe signatures and processes events with idempotency logging.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Admin customer management</h3>
+              <p>
+                <code>app/admin</code> and <code>app/admin/customers</code> with <code>components/admin/CustomerTable.tsx</code>.
+                Customer APIs live in the <code>customers</code> plugin.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Software download tokens</h3>
+              <p>
+                <code>docker_registry</code> issues time-limited download tokens after access checks, with a customer
+                downloads page at <code>app/dashboard/downloads</code>.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Email campaigns</h3>
+              <p>
+                <code>campaigns</code> stores campaigns with a <code>segment</code> field (default <code>all</code>),
+                lists/updates them, and sends through the shared email utility. Admin links to campaigns from the admin home.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true"></span>
+            <div>
+              <h3>Plugin architecture</h3>
+              <p>
+                <code>PluginRegistry</code> auto-loads routers from <code>auth</code>, <code>subscriptions</code>,
+                <code>webhooks</code>, <code>customers</code>, <code>docker_registry</code>, <code>campaigns</code>,
+                <code>analytics</code>, and <code>two_factor</code>. Modules talk through a Redis-backed event bus.
+              </p>
+            </div>
+          </li>
+        </ul>
+        <ul class="role-tags" aria-label="Core tech">
+          <li>Next.js 16</li>
+          <li>React 19</li>
+          <li>TypeScript</li>
+          <li>FastAPI</li>
+          <li>Supabase</li>
+          <li>Stripe</li>
+          <li>Redis</li>
+          <li>Tailwind CSS</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker">Architecture</p>
+        <h2 id="how-title">Frontend → plugins → providers.</h2>
+        <p class="section-lead">
+          Diagram distilled from <code>ARCHITECTURE.md</code> and <code>backend/main.py</code>: the FastAPI app
+          initializes cache, Supabase, the event bus, then discovers plugins at startup.
+        </p>
+        <figure class="arch-figure">
+          <img src="assets/architecture.svg" width="920" height="420" alt="Architecture: Next.js frontend, FastAPI plugin registry, Redis event bus, Supabase, Redis, and Stripe" />
+        </figure>
+        <p class="arch-caption">
+          Source layout: <code>app/</code> and <code>components/</code> for the UI;
+          <code>backend/core/</code> for plugin registry, event bus, and database clients;
+          feature modules as sibling directories under <code>backend/</code>.
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>Configure credentials</h3>
+            <p>
+              Copy <code>backend/.env.example</code> → <code>backend/.env</code> and
+              <code>env.local.example</code> → <code>.env.local</code>. Apply
+              <code>backend/subscriptions/schema.sql</code> (and optionally
+              <code>backend/supabase_schema.sql</code>) in your Supabase project.
+            </p>
+          </li>
+          <li>
+            <h3>Run API and UI</h3>
+            <p>
+              Start FastAPI with <code>uvicorn main:app --reload</code> from <code>backend/</code>
+              (health at <code>/health</code>, OpenAPI at <code>/docs</code>). Start the UI with
+              <code>npm run dev</code> on port 3000.
+            </p>
+          </li>
+          <li>
+            <h3>Operate as admin</h3>
+            <p>
+              Register at <code>/register</code>, set <code>is_admin = true</code> on your profile in Supabase,
+              then use <code>/admin</code> for customers, campaigns, and analytics views.
+            </p>
+          </li>
+          <li>
+            <h3>Wire Stripe (optional locally)</h3>
+            <p>
+              Use Stripe test keys, then forward webhooks with the Stripe CLI to
+              <code>localhost:8000/api/webhooks/stripe</code> as described in <code>QUICKSTART.md</code>.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <p class="kicker">Quick start</p>
+        <h2 id="start-title">Install dependencies, set env, run both sides.</h2>
+        <p class="section-lead">
+          Requires <strong>Python 3.11+</strong> and <strong>Node.js 18+</strong> (enforced by <code>install.sh</code>),
+          plus a Supabase project. Redis is used for cache and the event bus when those providers are set to
+          <code>redis</code>. Commands below match <code>README.md</code>, <code>QUICKSTART.md</code>, and
+          <code>package.json</code> scripts.
+        </p>
+        <div class="commands">
+          <pre class="command"><code><span class="cmt"># Clone</span>
+git clone https://github.com/keepdevops/website.git
+cd website
+
+<span class="cmt"># Optional one-shot installer (creates venv, copies env templates)</span>
+./install.sh</code></pre>
+          <pre class="command"><code><span class="cmt"># Backend (from README / QUICKSTART)</span>
+cd backend
+pip install -r requirements.txt
+cp .env.example .env
+<span class="cmt"># Edit .env: Supabase, Stripe, REDIS_URL, … — never commit .env</span>
+uvicorn main:app --reload
+<span class="cmt"># API: http://localhost:8000  ·  docs: http://localhost:8000/docs</span></code></pre>
+          <pre class="command"><code><span class="cmt"># Frontend (repo root)</span>
+npm install
+cp env.local.example .env.local
+<span class="cmt"># Edit .env.local with NEXT_PUBLIC_* values</span>
+npm run dev
+<span class="cmt"># UI: http://localhost:3000</span></code></pre>
+          <pre class="command"><code><span class="cmt"># Database — run in Supabase SQL editor</span>
+<span class="cmt"># backend/subscriptions/schema.sql</span>
+<span class="cmt"># optional: backend/supabase_schema.sql</span>
+
+<span class="cmt"># Backend tests</span>
+cd backend
+./run_tests.sh</code></pre>
+        </div>
+        <p class="kicker" style="margin-top: 2rem;">Requirements</p>
+        <ul class="req-list">
+          <li>Python 3.11+ with pip (virtualenv recommended; <code>install.sh</code> creates <code>backend/.venv</code>)</li>
+          <li>Node.js 18+ and npm</li>
+          <li>Supabase project (URL + anon + service keys)</li>
+          <li>Stripe account (test keys for local checkout/webhooks)</li>
+          <li>Redis when <code>CACHE_PROVIDER</code> / <code>RATE_LIMIT_PROVIDER</code> is <code>redis</code> (local Docker helper: <code>backend/scripts/run_redis_docker.sh</code>)</li>
+        </ul>
+        <p class="quick-note">
+          Full environment variable lists are in
+          <a href="https://github.com/keepdevops/website/blob/main/README.md">README.md</a>
+          and the tracked templates <code>backend/.env.example</code> / <code>env.local.example</code>.
+          License stated in the README: <strong>MIT</strong> (no separate <code>LICENSE</code> file in the tree).
+        </p>
+        <div class="hero-actions" style="margin-top: 1.5rem;">
+          <a class="btn btn-primary" href="https://github.com/keepdevops/website">Open the repository</a>
+          <a class="btn btn-outline" href="https://github.com/keepdevops/website/blob/main/README.md">Read README.md</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="#top">
+            <img src="assets/mark.svg" width="28" height="28" alt="" />
+            website
+          </a>
+          <p>SaaS subscription platform. Owned by Bret Kuhne, Coficube LLC.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/keepdevops/website">GitHub repo</a></li>
+          <li><a href="https://github.com/keepdevops/website/blob/main/README.md">README</a></li>
+          <li><a href="https://github.com/keepdevops/website/blob/main/README.md#license">MIT</a></li>
+        </ul>
+      </div>
+      <p class="legal">Copyright 2026 Bret Kuhne, Coficube LLC. MIT.</p>
+    </div>
+  </footer>
+</body>
+</html>
