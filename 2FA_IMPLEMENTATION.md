@@ -154,10 +154,13 @@ cd backend
 pip install -r requirements.txt
 
 # 2. Run database migration
-# Copy contents of two_factor/schema.sql to Supabase SQL Editor
+# Apply backend/two_factor/schema.sql in Supabase SQL Editor
+# (profile 2FA columns + two_factor_logs — matches two_factor/service.py)
+# backend/supabase_schema.sql also defines two_factor_secrets / two_factor_logs,
+# but two_factor_secrets is not used by the current Python service.
 
 # 3. Restart backend
-# Plugin auto-loads!
+# two_factor is already in PluginRegistry's fixed plugin_dirs list
 ```
 
 ## Testing Locally
@@ -229,10 +232,10 @@ event_bus.publish("2fa.disabled", {
 })
 ```
 
-Example listener:
+Example listener (API exists; no in-repo subscriber today):
 
 ```python
-# In another module
+# EventBus.subscribe is supported, but no module registers this listener yet.
 async def handle_2fa_enabled(data):
     user_id = data["user_id"]
     await send_email(user_id, "2FA has been enabled on your account")

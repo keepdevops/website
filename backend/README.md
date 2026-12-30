@@ -37,16 +37,20 @@ Modular FastAPI backend with plugin architecture. All files are constrained to �
 
 4. **Apply Supabase migrations**
    Load the schema files into your project database (SQL editor, Supabase CLI, or `psql`):
-   - `backend/subscriptions/schema.sql`
-   - `backend/supabase_schema.sql`
+   - `backend/subscriptions/schema.sql` — includes campaigns, download_logs, usage_events
+   - `backend/two_factor/schema.sql` — profile 2FA columns + `two_factor_logs` used by `two_factor/service.py`
+   - `backend/supabase_schema.sql` — overlapping core tables; also defines `two_factor_secrets` (unused by current Python)
    - Optional patches such as `supabase_fix_duplicate_user.sql`
 
    Example with `psql`:
    ```bash
    export SUPABASE_CONN="postgresql://postgres:<password>@<host>:5432/postgres"
    cat backend/subscriptions/schema.sql | psql "$SUPABASE_CONN"
+   cat backend/two_factor/schema.sql      | psql "$SUPABASE_CONN"
    cat backend/supabase_schema.sql     | psql "$SUPABASE_CONN"
    ```
+
+   (`../install.sh` currently prints only `backend/supabase_schema.sql`; still apply the files above for campaigns/downloads and the shipped 2FA service.)
 
 5. **Seed demo data**
    ```bash
@@ -94,8 +98,8 @@ Each module is self-contained:
 
 1. Create directory in backend/
 2. Add router.py, service.py, models.py
-3. Plugin registry auto-discovers and loads
-4. Register event listeners in service.py
+3. Append the directory name to `plugin_dirs` in `core/plugin_registry.py` (fixed list of eight modules today)
+4. Optionally `publish` on the event bus; there are no `subscribe` listeners in this repository yet
 
 ## Security
 

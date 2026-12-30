@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="arch-title arch-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-labelledby="arch-title arch-desc">
   <title id="arch-title">Architecture overview</title>
-  <desc id="arch-desc">Next.js frontend talks over HTTPS/REST to a FastAPI plugin registry. Auth, Stripe, Docker downloads, and campaigns plugins connect through a Redis event bus to Supabase, Redis, and Stripe.</desc>
+  <desc id="arch-desc">Next.js frontend calls a FastAPI backend over HTTPS/REST. PluginRegistry loads a fixed list of eight modules. Those modules call Supabase, Redis, and Stripe directly. An event bus receives published events; nothing in this repository currently subscribes.</desc>
   <defs>
     <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#0f2436"/>
@@ -10,42 +10,50 @@
       <path d="M0 0l10 5-10 5z" fill="#7dd3fc"/>
     </marker>
   </defs>
-  <rect width="920" height="420" rx="18" fill="#071018"/>
-  <rect x="24" y="24" width="872" height="88" rx="12" fill="url(#panel)" stroke="rgba(125,211,252,0.28)" stroke-width="1.5"/>
-  <text x="44" y="54" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" letter-spacing="0.08em">FRONTEND</text>
-  <text x="44" y="84" fill="#e8f4fc" font-family="Syne, Figtree, sans-serif" font-size="22" font-weight="700">Next.js · Auth · Dashboard · Admin</text>
-  <text x="620" y="84" fill="#7dd3fc" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">app/ · components/</text>
+  <rect width="920" height="460" rx="18" fill="#071018"/>
 
-  <line x1="460" y1="112" x2="460" y2="148" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="472" y="138" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">HTTPS / REST</text>
+  <rect x="24" y="20" width="872" height="78" rx="12" fill="url(#panel)" stroke="rgba(125,211,252,0.28)" stroke-width="1.5"/>
+  <text x="44" y="48" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" letter-spacing="0.08em">FRONTEND</text>
+  <text x="44" y="76" fill="#e8f4fc" font-family="Syne, Figtree, sans-serif" font-size="22" font-weight="700">Next.js · Auth · Dashboard · Admin</text>
+  <text x="620" y="76" fill="#7dd3fc" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">app/ · components/</text>
 
-  <rect x="24" y="152" width="872" height="150" rx="12" fill="url(#panel)" stroke="rgba(125,211,252,0.28)" stroke-width="1.5"/>
-  <text x="44" y="182" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" letter-spacing="0.08em">BACKEND · PORT 8000</text>
-  <text x="44" y="212" fill="#e8f4fc" font-family="Syne, Figtree, sans-serif" font-size="20" font-weight="700">FastAPI PluginRegistry</text>
+  <line x1="460" y1="98" x2="460" y2="128" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="472" y="120" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">HTTPS / REST</text>
+
+  <rect x="24" y="132" width="872" height="168" rx="12" fill="url(#panel)" stroke="rgba(125,211,252,0.28)" stroke-width="1.5"/>
+  <text x="44" y="160" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" letter-spacing="0.08em">BACKEND · PORT 8000</text>
+  <text x="44" y="188" fill="#e8f4fc" font-family="Syne, Figtree, sans-serif" font-size="20" font-weight="700">FastAPI PluginRegistry (fixed list of 8)</text>
+  <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">
+    <rect x="44" y="208" width="100" height="36" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
+    <text x="94" y="231" text-anchor="middle" fill="#e8f4fc">auth</text>
+    <rect x="152" y="208" width="118" height="36" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
+    <text x="211" y="231" text-anchor="middle" fill="#e8f4fc">subscriptions</text>
+    <rect x="278" y="208" width="100" height="36" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
+    <text x="328" y="231" text-anchor="middle" fill="#e8f4fc">webhooks</text>
+    <rect x="386" y="208" width="100" height="36" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
+    <text x="436" y="231" text-anchor="middle" fill="#e8f4fc">customers</text>
+    <rect x="494" y="208" width="130" height="36" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
+    <text x="559" y="231" text-anchor="middle" fill="#e8f4fc">docker_registry</text>
+    <rect x="632" y="208" width="100" height="36" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
+    <text x="682" y="231" text-anchor="middle" fill="#e8f4fc">campaigns</text>
+    <rect x="740" y="208" width="68" height="36" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
+    <text x="774" y="231" text-anchor="middle" fill="#e8f4fc">+2 more</text>
+  </g>
+  <text x="44" y="275" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">Also loaded: analytics · two_factor · Direct clients to providers below (not via the event bus)</text>
+
+  <line x1="190" y1="300" x2="190" y2="328" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="460" y1="300" x2="460" y2="328" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="730" y1="300" x2="730" y2="328" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+
   <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">
-    <rect x="44" y="232" width="120" height="42" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
-    <text x="104" y="258" text-anchor="middle" fill="#e8f4fc">auth</text>
-    <rect x="176" y="232" width="120" height="42" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
-    <text x="236" y="258" text-anchor="middle" fill="#e8f4fc">subscriptions</text>
-    <rect x="308" y="232" width="120" height="42" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
-    <text x="368" y="258" text-anchor="middle" fill="#e8f4fc">webhooks</text>
-    <rect x="440" y="232" width="120" height="42" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
-    <text x="500" y="258" text-anchor="middle" fill="#e8f4fc">customers</text>
-    <rect x="572" y="232" width="140" height="42" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
-    <text x="642" y="258" text-anchor="middle" fill="#e8f4fc">docker_registry</text>
-    <rect x="724" y="232" width="140" height="42" rx="8" fill="rgba(14,116,144,0.28)" stroke="#38bdf8"/>
-    <text x="794" y="258" text-anchor="middle" fill="#e8f4fc">campaigns · …</text>
+    <rect x="70" y="332" width="240" height="48" rx="10" fill="#0f2436" stroke="rgba(125,211,252,0.35)"/>
+    <text x="190" y="361" text-anchor="middle" fill="#e8f4fc">Supabase · Postgres + Auth</text>
+    <rect x="340" y="332" width="240" height="48" rx="10" fill="#0f2436" stroke="rgba(125,211,252,0.35)"/>
+    <text x="460" y="361" text-anchor="middle" fill="#e8f4fc">Redis · cache (+ bus transport)</text>
+    <rect x="610" y="332" width="240" height="48" rx="10" fill="#0f2436" stroke="rgba(125,211,252,0.35)"/>
+    <text x="730" y="361" text-anchor="middle" fill="#e8f4fc">Stripe · payments API</text>
   </g>
 
-  <line x1="460" y1="302" x2="460" y2="336" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
-  <text x="472" y="326" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">Event bus (Redis)</text>
-
-  <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14">
-    <rect x="80" y="344" width="220" height="52" rx="10" fill="#0f2436" stroke="rgba(125,211,252,0.35)"/>
-    <text x="190" y="376" text-anchor="middle" fill="#e8f4fc">Supabase · Postgres + Auth</text>
-    <rect x="350" y="344" width="220" height="52" rx="10" fill="#0f2436" stroke="rgba(125,211,252,0.35)"/>
-    <text x="460" y="376" text-anchor="middle" fill="#e8f4fc">Redis · cache + pub/sub</text>
-    <rect x="620" y="344" width="220" height="52" rx="10" fill="#0f2436" stroke="rgba(125,211,252,0.35)"/>
-    <text x="730" y="376" text-anchor="middle" fill="#e8f4fc">Stripe · payments API</text>
-  </g>
+  <rect x="24" y="398" width="872" height="42" rx="10" fill="rgba(14,116,144,0.18)" stroke="rgba(125,211,252,0.28)"/>
+  <text x="460" y="424" text-anchor="middle" fill="#9bb6cb" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13">Event bus: modules publish events · no subscribers in this repository today</text>
 </svg>

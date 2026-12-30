@@ -7,8 +7,8 @@
 3. **Minimal Comments**: Code clarity over comments
 4. **Single Responsibility**: Each file has one clear purpose
 5. **Modular Design**: Features are standalone plugins
-6. **Event-Driven**: Loose coupling via event bus
-7. **Easy Extension**: Add features by creating directories
+6. **Event bus available**: Modules may `publish`; nothing in this repo currently `subscribe`s
+7. **Extension**: Add a module directory, then register its name in `PluginRegistry`
 
 ## System Architecture
 
@@ -24,35 +24,38 @@
 ┌─────────────────────────────────────────────────────────┐
 │              FastAPI Backend (Port 8000)                 │
 │  ┌──────────────────────────────────────────────────┐  │
-│  │           Plugin Registry (Auto-Discovery)       │  │
+│  │   PluginRegistry — fixed list of 8 modules       │  │
 │  └────┬─────────────────────────────────────────────┘  │
 │       │                                                  │
 │  ┌────▼────┐ ┌──────┐ ┌────────┐ ┌─────────┐          │
-│  │  Auth   │ │Stripe│ │ Docker │ │Campaigns│ ...      │
-│  │ Plugin  │ │Plugin│ │ Plugin │ │ Plugin  │          │
-│  └─────────┘ └──────┘ └────────┘ └─────────┘          │
-│                    │                                     │
-│              ┌─────▼─────┐                              │
-│              │ Event Bus │ (Redis Pub/Sub)             │
-│              └─────┬─────┘                              │
-└────────────────────┼──────────────────────────────────┘
-                     │
-         ┌───────────┼───────────┐
-         │           │           │
-    ┌────▼────┐ ┌───▼────┐ ┌───▼────┐
-    │Supabase │ │ Redis  │ │ Stripe │
-    │   DB    │ │ Cache  │ │  API   │
-    └─────────┘ └────────┘ └────────┘
+│  │  Auth   │ │ Subs │ │ Docker │ │Campaigns│ …        │
+│  │ Plugin  │ │+Whooks│ │ Plugin │ │ Plugin  │          │
+│  └────┬────┘ └──┬───┘ └───┬────┘ └────┬────┘          │
+│       │         │         │           │                 │
+│       └─────────┴────┬────┴───────────┘                 │
+│                      │ direct clients / providers       │
+│              ┌───────┴────────┐                         │
+│              │ Event bus      │ publish only today      │
+│              │ (Redis optional)│                        │
+│              └────────────────┘                         │
+└─────────────────────────────────────────────────────────┘
+         │                 │                 │
+    ┌────▼────┐       ┌───▼────┐       ┌───▼────┐
+    │Supabase │       │ Redis  │       │ Stripe │
+    │   DB    │       │ Cache  │       │  API   │
+    └─────────┘       └────────┘       └────────┘
 ```
+
+Supabase and Stripe are **not** reached through the event bus.
 
 ## Backend Plugin System
 
 ### How Plugins Work
 
-1. **Auto-Discovery**: Plugin registry scans backend/* directories
+1. **Fixed list**: `PluginRegistry.discover_and_load_plugins` iterates eight directory names (`auth`, `subscriptions`, `webhooks`, `customers`, `docker_registry`, `campaigns`, `analytics`, `two_factor`)
 2. **Convention**: Each plugin has router.py, service.py, models.py
-3. **Loading**: Automatically includes router in FastAPI app
-4. **Events**: Plugins subscribe to/emit events via event bus
+3. **Loading**: Includes each module’s `router` in the FastAPI app when the directory exists
+4. **Events**: Several modules `publish`; there are no `subscribe` listeners in this repository
 5. **Dependencies**: Injected via FastAPI Depends()
 
 ### Adding a New Plugin
@@ -66,20 +69,20 @@ router = APIRouter(prefix="/api/my-feature", tags=["My Feature"])
 async def my_endpoint():
     return {"hello": "world"}
 
-# That's it! Plugin registry auto-loads it.
+# Also append "my_feature" to plugin_dirs in core/plugin_registry.py
 ```
 
-### Event-Driven Communication
+### Event bus (publish today)
 
 ```python
-# Plugin A - Emit event
+# Modules emit events (example from auth)
 await event_bus.publish("user.registered", {
     "user_id": user_id,
     "email": email
 })
 
-# Plugin B - Listen to event  
-event_bus.subscribe("user.registered", self.send_welcome_email)
+# event_bus.subscribe(...) is supported by EventBus, but no module
+# in this repository registers a listener yet.
 ```
 
 ## Data Flow Examples
@@ -91,11 +94,8 @@ User → Frontend → POST /api/auth/register → Auth Service
                                                ↓
                                     Create user in Supabase
                                                ↓
-                                    Emit "user.registered" event
-                                               ↓
-                        ┌────────────────┬────┴────┬────────────┐
-                        ▼                ▼         ▼            ▼
-                  Email Service   Analytics  Campaign   Docker Access
+                                    Publish "user.registered"
+                                    (no subscribers in this repo)
 ```
 
 ### 2. Stripe Webhook
@@ -296,14 +296,15 @@ VALUES ('New App', 'registry.io/new-app', 'prod_xxx');
 ```bash
 mkdir backend/new_feature
 # Add router.py, service.py, models.py
-# Plugin system auto-loads!
+# Append "new_feature" to plugin_dirs in core/plugin_registry.py
 ```
 
-### Add Event Listener
+### Add Event Listener (supported API; unused in-tree)
 
 ```python
+# EventBus.subscribe exists, but no plugin calls it today.
 def __init__(self):
-    event_bus.subscribe("subscription.created", 
+    event_bus.subscribe("subscription.created",
                        self.handle_new_subscription)
 ```
 

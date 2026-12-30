@@ -49,7 +49,7 @@
           </div>
           <h1 id="hero-title">A modular SaaS subscription platform.</h1>
           <p class="lede">
-            Next.js frontend and FastAPI backend with Supabase auth, Stripe subscriptions, admin customer tools, email campaigns, and secure software download tokens—organized as auto-discovered plugins.
+            Next.js frontend and FastAPI backend with Supabase auth, Stripe subscriptions, admin customer tools, email campaigns (API), and secure software download tokens—loaded from a fixed plugin list in <code>PluginRegistry</code>.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#start">Quick start</a>
@@ -84,7 +84,7 @@
               <h3>Stripe subscriptions</h3>
               <p>
                 <code>subscriptions</code> creates checkout and billing-portal sessions through a pluggable payment provider.
-                <code>webhooks</code> validates Stripe signatures and processes events with idempotency logging.
+                <code>webhooks</code> verifies provider signatures and processes events with idempotency checks.
               </p>
             </div>
           </li>
@@ -111,21 +111,25 @@
           <li>
             <span class="mark" aria-hidden="true"></span>
             <div>
-              <h3>Email campaigns</h3>
+              <h3>Email campaigns (API only)</h3>
               <p>
-                <code>campaigns</code> stores campaigns with a <code>segment</code> field (default <code>all</code>),
-                lists/updates them, and sends through the shared email utility. Admin links to campaigns from the admin home.
+                Backend <code>campaigns</code> CRUD and send endpoints (admin JWT) use a <code>segment</code> field
+                (<code>all</code> or <code>active_subscribers</code>) and the shared email utility.
+                There is no <code>app/admin/campaigns</code> page; the admin home still links to that path, but campaigns are managed via the API.
               </p>
             </div>
           </li>
           <li>
             <span class="mark" aria-hidden="true"></span>
             <div>
-              <h3>Plugin architecture</h3>
+              <h3>Fixed plugin registry</h3>
               <p>
-                <code>PluginRegistry</code> auto-loads routers from <code>auth</code>, <code>subscriptions</code>,
-                <code>webhooks</code>, <code>customers</code>, <code>docker_registry</code>, <code>campaigns</code>,
-                <code>analytics</code>, and <code>two_factor</code>. Modules talk through a Redis-backed event bus.
+                <code>PluginRegistry</code> loads eight named modules:
+                <code>auth</code>, <code>subscriptions</code>, <code>webhooks</code>, <code>customers</code>,
+                <code>docker_registry</code>, <code>campaigns</code>, <code>analytics</code>, and <code>two_factor</code>.
+                New modules must be added to that list. Several plugins <code>publish</code> on the event bus;
+                nothing in this repository currently <code>subscribe</code>s. Supabase and Stripe are reached through
+                direct clients/providers, not through the bus.
               </p>
             </div>
           </li>
@@ -148,11 +152,11 @@
         <p class="kicker">Architecture</p>
         <h2 id="how-title">Frontend → plugins → providers.</h2>
         <p class="section-lead">
-          Diagram distilled from <code>ARCHITECTURE.md</code> and <code>backend/main.py</code>: the FastAPI app
-          initializes cache, Supabase, the event bus, then discovers plugins at startup.
+          Distilled from <code>backend/main.py</code> and <code>backend/core/plugin_registry.py</code>:
+          the FastAPI app initializes cache, Supabase, and the event bus, then loads the fixed plugin list.
         </p>
         <figure class="arch-figure">
-          <img src="assets/architecture.svg" width="920" height="420" alt="Architecture: Next.js frontend, FastAPI plugin registry, Redis event bus, Supabase, Redis, and Stripe" />
+          <img src="assets/architecture.svg" width="920" height="460" alt="Architecture: Next.js frontend, FastAPI plugin registry with eight modules, direct calls to Supabase Redis and Stripe, event bus publish-only" />
         </figure>
         <p class="arch-caption">
           Source layout: <code>app/</code> and <code>components/</code> for the UI;
@@ -164,9 +168,13 @@
             <h3>Configure credentials</h3>
             <p>
               Copy <code>backend/.env.example</code> → <code>backend/.env</code> and
-              <code>env.local.example</code> → <code>.env.local</code>. Apply
-              <code>backend/subscriptions/schema.sql</code> (and optionally
-              <code>backend/supabase_schema.sql</code>) in your Supabase project.
+              <code>env.local.example</code> → <code>.env.local</code>. In Supabase SQL editor run
+              <code>backend/subscriptions/schema.sql</code>
+              (includes campaigns, download_logs, usage_events),
+              <code>backend/two_factor/schema.sql</code>
+              (profile 2FA columns + <code>two_factor_logs</code> used by the 2FA service),
+              and <code>backend/supabase_schema.sql</code>
+              (overlapping core tables; also defines <code>two_factor_secrets</code>, which the current Python service does not use).
             </p>
           </li>
           <li>
@@ -181,7 +189,8 @@
             <h3>Operate as admin</h3>
             <p>
               Register at <code>/register</code>, set <code>is_admin = true</code> on your profile in Supabase,
-              then use <code>/admin</code> for customers, campaigns, and analytics views.
+              then use <code>/admin</code> and <code>/admin/customers</code> for customer views.
+              Campaign create/send is via <code>/api/campaigns</code> (no campaigns UI page yet).
             </p>
           </li>
           <li>
@@ -201,9 +210,9 @@
         <h2 id="start-title">Install dependencies, set env, run both sides.</h2>
         <p class="section-lead">
           Requires <strong>Python 3.11+</strong> and <strong>Node.js 18+</strong> (enforced by <code>install.sh</code>),
-          plus a Supabase project. Redis is used for cache and the event bus when those providers are set to
-          <code>redis</code>. Commands below match <code>README.md</code>, <code>QUICKSTART.md</code>, and
-          <code>package.json</code> scripts.
+          plus a Supabase project. Redis is used for cache (and as optional transport for the event bus) when
+          <code>CACHE_PROVIDER</code> / related settings point at Redis. Commands below match
+          <code>package.json</code> and the backend entrypoint.
         </p>
         <div class="commands">
           <pre class="command"><code><span class="cmt"># Clone</span>
@@ -225,9 +234,10 @@ cp env.local.example .env.local
 <span class="cmt"># Edit .env.local with NEXT_PUBLIC_* values</span>
 npm run dev
 <span class="cmt"># UI: http://localhost:3000</span></code></pre>
-          <pre class="command"><code><span class="cmt"># Database — run in Supabase SQL editor</span>
-<span class="cmt"># backend/subscriptions/schema.sql</span>
-<span class="cmt"># optional: backend/supabase_schema.sql</span>
+          <pre class="command"><code><span class="cmt"># Database — Supabase SQL editor</span>
+<span class="cmt"># backend/subscriptions/schema.sql  (campaigns, download_logs, usage_events, …)</span>
+<span class="cmt"># backend/two_factor/schema.sql       (profile 2FA columns + two_factor_logs)</span>
+<span class="cmt"># backend/supabase_schema.sql       (what install.sh prints; overlaps core tables)</span>
 
 <span class="cmt"># Backend tests</span>
 cd backend
