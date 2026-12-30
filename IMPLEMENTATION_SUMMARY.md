@@ -113,7 +113,7 @@ All files constrained to **≤200 LOC** with **meaningful naming** and **minimal
 ✅ **Rate Limiting** - Auth endpoint protection
 ✅ **Event Bus** - Redis pub/sub for decoupling
 ✅ **Caching** - Redis for performance
-✅ **Admin Panel** - Customer/campaign management
+✅ **Admin Panel** - Customer management (`/admin`, `/admin/customers`); campaigns via API only
 ✅ **User Dashboard** - Subscription/download management
 
 ## Architecture Highlights
@@ -121,19 +121,19 @@ All files constrained to **≤200 LOC** with **meaningful naming** and **minimal
 1. **200 LOC Limit**: Every file ≤200 lines
 2. **Meaningful Names**: Self-documenting code
 3. **Minimal Comments**: Code speaks for itself
-4. **Plugin System**: Add features by creating directory
-5. **Event-Driven**: Modules communicate via event bus
+4. **Plugin System**: Fixed list of eight modules in `PluginRegistry` (append new names to load them)
+5. **Event bus**: Modules may `publish`; nothing in this repo currently `subscribe`s
 6. **No Tight Coupling**: Dependency injection throughout
-7. **Easy to Extend**: Add new product offerings trivially
+7. **Easy to Extend**: Add a module directory, then register it in `plugin_dirs`
 
 ## How to Add New Features
 
 ```python
 # backend/new_feature/
 # - router.py (endpoints)
-# - service.py (logic + event listeners)
+# - service.py (logic; optionally publish events)
 # - models.py (schemas)
-# Plugin registry auto-loads!
+# Then append "new_feature" to plugin_dirs in core/plugin_registry.py
 ```
 
 ## Production Ready
@@ -152,7 +152,7 @@ All files constrained to **≤200 LOC** with **meaningful naming** and **minimal
 ## Next Steps
 
 1. Install dependencies: `pip install -r backend/requirements.txt` + `npm install`
-2. Setup Supabase project and run schema.sql
+2. Setup Supabase project and run `backend/subscriptions/schema.sql`, `backend/two_factor/schema.sql`, and `backend/supabase_schema.sql` (see README Database Setup)
 3. Configure environment variables
 4. Run locally to test
 5. Deploy to Render (backend) + Vercel (frontend)
